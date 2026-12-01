@@ -11,7 +11,17 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		return -1;//初期化に失敗したら終了 -1はこの関数における失敗を表す戻り値
 	}
 
+	SetDrawScreen(DX_SCREEN_BACK);//裏画面を描画先に設定
 
+	//ゲームループ
+	while (ProcessMessage() == 0)
+	{
+		ClearDrawScreen();
+		ScreenFlip();
+	}
+
+	//終了設定
+	DxLib_End();
 	return 0;
 }
 /*解説用
